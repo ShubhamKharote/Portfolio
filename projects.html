@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Projects — Shubham Kharote</title>
+  <meta name="description" content="Enterprise Salesforce, NetSuite, AI/ML, Computer Vision, Blockchain, and Web projects by Shubham Kharote.">
+
+  <link href="assets/img/sk.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body data-page="projects">
+  <canvas id="interactive-bg" aria-hidden="true"></canvas>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <script src="assets/js/sidebar.js"></script>
+
+    <main class="main-content">
+      <div class="page-wrapper">
+
+        <header class="page-header">
+          <span class="eyebrow-badge"><i class="bi bi-layers"></i> Engineering Showcase</span>
+          <h1 class="page-title">Selected <span class="gradient-text">Projects</span></h1>
+          <p class="page-subtitle">
+            Enterprise Salesforce Data Cloud &amp; Sales Cloud architectures alongside AI/ML, Computer Vision, and full-stack builds.
+          </p>
+        </header>
+
+        <!-- Filters Toolbar -->
+        <div class="projects-toolbar">
+          <div class="skills-tabs" style="margin-bottom:0;">
+            <button type="button" class="filter-pill active" data-project-filter="all">All Projects</button>
+            <button type="button" class="filter-pill" data-project-filter="salesforce">Salesforce</button>
+            <button type="button" class="filter-pill" data-project-filter="ai">AI / ML &amp; CV</button>
+            <button type="button" class="filter-pill" data-project-filter="degree">Degree</button>
+            <button type="button" class="filter-pill" data-project-filter="diploma">Diploma</button>
+            <button type="button" class="filter-pill" data-project-filter="webforms">Web Forms (C#)</button>
+          </div>
+
+          <a href="https://github.com/ShubhamKharote" data-protected-link="github" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass" style="padding:0.55rem 1rem;font-size:0.86rem;">
+            <i class="bi bi-github"></i> GitHub Profile
+          </a>
+        </div>
+
+        <!-- Projects Grid -->
+        <section class="projects-grid">
+
+          <!-- 1. Data Forge -->
+          <article class="glass-card project-card card-lift" data-category="salesforce">
+            <div class="project-thumb-wrap">
+              <div class="project-blueprint-banner">
+                <i class="bi bi-database-gear"></i>
+                <span>DATA CLOUD &bull; EINSTEIN AI &bull; AGENTFORCE</span>
+              </div>
+              <span class="project-category-badge">Salesforce • Feb 2026</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Data Forge – Data Cloud Platform</h2>
+              <p class="project-desc">
+                Integrated 6 Sales Cloud objects into Data Cloud (CRM Connector, Streaming &amp; Bulk API) with 4 DMOs, Einstein predictive models, and 8 automated metrics.
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">Data Cloud</span>
+                <span class="tech-tag accent">Einstein AI</span>
+                <span class="tech-tag">Agentforce</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="data-forge">
+                  <i class="bi bi-diagram-3"></i> Inspect Architecture
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Document Processing & Order Management -->
+          <article class="glass-card project-card card-lift" data-category="salesforce">
+            <div class="project-thumb-wrap">
+              <div class="project-blueprint-banner">
+                <i class="bi bi-file-earmark-check"></i>
+                <span>APEX &bull; REST API &bull; VISUALFORCE</span>
+              </div>
+              <span class="project-category-badge">Sales Cloud • 2025</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Document Processing &amp; Order Mgmt</h2>
+              <p class="project-desc">
+                REST API document &amp; JSON extraction workflow with Visualforce validation preview, Apex caching, and automated Order/Opportunity line-item creation.
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">Apex</span>
+                <span class="tech-tag accent">Visualforce</span>
+                <span class="tech-tag">REST API</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="doc-order-mgmt">
+                  <i class="bi bi-diagram-3"></i> Inspect Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Live Weather Widget LWC -->
+          <article class="glass-card project-card card-lift" data-category="salesforce">
+            <div class="project-thumb-wrap">
+              <div class="project-blueprint-banner">
+                <i class="bi bi-cloud-sun"></i>
+                <span>LIGHTNING WEB COMPONENTS &bull; APEX CALLOUTS</span>
+              </div>
+              <span class="project-category-badge">LWC • 2025</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Live Weather Widget – LWC</h2>
+              <p class="project-desc">
+                Lightning Web Component embedded on the Sales Cloud home page using Apex HTTP callouts for multi-city live weather selection and dynamic display.
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">LWC</span>
+                <span class="tech-tag accent">Apex Callouts</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="live-weather-lwc">
+                  <i class="bi bi-diagram-3"></i> Inspect Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Blockchain File Transfer -->
+          <article class="glass-card project-card card-lift" data-category="degree">
+            <div class="project-thumb-wrap">
+              <img src="assets/img/portfolio/DE1.png" alt="Blockchain Secure File Transfer System">
+              <span class="project-category-badge">Final Year • 2025</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Blockchain Secure File Transfer (MFA)</h2>
+              <p class="project-desc">
+                Python, FastAPI &amp; ReactJS application with blockchain integrity verification, multi-factor authentication, and immutable audit ledger (IJARSCT &amp; IRJAEM).
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">FastAPI</span>
+                <span class="tech-tag accent">ReactJS</span>
+                <span class="tech-tag">Blockchain</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="blockchain-transfer">
+                  <i class="bi bi-arrows-fullscreen"></i> Screenshots &amp; Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Movie Recommender -->
+          <article class="glass-card project-card card-lift" data-category="ai">
+            <div class="project-thumb-wrap">
+              <img src="assets/img/portfolio/IN1.jpg" alt="Bollywood Movie Recommendation System">
+              <span class="project-category-badge">AI / ML • Dec 2024</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Bollywood Movie Recommendation System</h2>
+              <p class="project-desc">
+                Streamlit content-based recommendation app using TF-IDF vectorization and cosine similarity across movie genre, cast, director, and keywords.
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">TF-IDF</span>
+                <span class="tech-tag accent">Scikit-learn</span>
+                <span class="tech-tag">Streamlit</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="movie-recommender">
+                  <i class="bi bi-arrows-fullscreen"></i> Screenshots &amp; Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Face Mesh -->
+          <article class="glass-card project-card card-lift" data-category="ai">
+            <div class="project-thumb-wrap">
+              <img src="assets/img/portfolio/IN2.png" alt="Real-time Face Mesh">
+              <span class="project-category-badge">Computer Vision</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Real-Time Face Mesh Tracking</h2>
+              <p class="project-desc">
+                Live screen/video capture pipeline detecting facial landmarks and rendering high-density geometric face mesh overlays in real time.
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">Python</span>
+                <span class="tech-tag">OpenCV</span>
+                <span class="tech-tag">MediaPipe</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="face-mesh">
+                  <i class="bi bi-arrows-fullscreen"></i> Screenshots &amp; Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Face Wrap -->
+          <article class="glass-card project-card card-lift" data-category="ai">
+            <div class="project-thumb-wrap">
+              <img src="assets/img/portfolio/IN3.png" alt="Face Wrap AR Filter">
+              <span class="project-category-badge">Computer Vision</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Real-Time AR Face Wrap Filter</h2>
+              <p class="project-desc">
+                Augmented-reality face tracking application that warps and overlays custom imagery dynamically across head movement in live streams.
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">Python</span>
+                <span class="tech-tag">OpenCV</span>
+                <span class="tech-tag">AR Filters</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="face-wrap">
+                  <i class="bi bi-arrows-fullscreen"></i> Screenshots &amp; Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Diploma Portal -->
+          <article class="glass-card project-card card-lift" data-category="diploma">
+            <div class="project-thumb-wrap">
+              <img src="assets/img/portfolio/DL1.png" alt="Web Portal for Diploma Applicants">
+              <span class="project-category-badge">Diploma • Feb 2022</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Web Portal for Diploma Applicants</h2>
+              <p class="project-desc">
+                College recommendation &amp; admission guidance portal matching students to colleges by stream, city, and cut-off (published in IRJMETS).
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">HTML / CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">SQL</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="diploma-portal">
+                  <i class="bi bi-arrows-fullscreen"></i> Screenshots &amp; Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. C# Web Forms Suite -->
+          <article class="glass-card project-card card-lift" data-category="webforms">
+            <div class="project-thumb-wrap">
+              <img src="assets/img/portfolio/WF5.png" alt="C# Web Forms Module Suite">
+              <span class="project-category-badge">Web Forms • C#</span>
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">C# Web Forms Interactive Suite</h2>
+              <p class="project-desc">
+                7-module Visual Studio 2022 &amp; C# suite featuring Image Binarization, Text-to-Speech, Graphics Canvas, Regex Auth, Calculator &amp; File Handling.
+              </p>
+              <div class="tag-list">
+                <span class="tech-tag accent">C#</span>
+                <span class="tech-tag">Visual Studio 2022</span>
+                <span class="tech-tag">Image Processing</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-btn" data-open-project="webforms-suite">
+                  <i class="bi bi-images"></i> View All 7 Screenshots
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </div>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Shubham Kharote.</span>
+        <a href="contact.html" class="text-link-arrow">Have a project in mind? Contact me <i class="bi bi-arrow-right"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog-card">
+      <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close project details">
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+      <span id="modal-category" class="eyebrow-badge">Category</span>
+      <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.65rem;margin:0.8rem 0 0.5rem;">Project Title</h2>
+      <p id="modal-summary" style="color:var(--text-secondary);font-size:0.95rem;"></p>
+
+      <div id="modal-gallery" class="modal-gallery"></div>
+
+      <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:0.55rem;">Key Highlights</h3>
+      <ul id="modal-highlights" style="padding-left:1.2rem;color:var(--text-secondary);font-size:0.92rem;display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1.1rem;"></ul>
+
+      <div id="modal-stack" class="tag-list"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/security.js"></script>
+  <script src="assets/js/interactive-bg.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

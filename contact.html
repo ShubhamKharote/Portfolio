@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Contact — Shubham Kharote</title>
+  <meta name="description" content="Send a direct email message to Shubham Kharote or connect via LinkedIn and GitHub.">
+
+  <link href="assets/img/sk.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body data-page="contact">
+  <canvas id="interactive-bg" aria-hidden="true"></canvas>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <script src="assets/js/sidebar.js"></script>
+
+    <main class="main-content">
+      <div class="page-wrapper">
+
+        <header class="page-header">
+          <span class="eyebrow-badge"><i class="bi bi-envelope-paper"></i> Get In Touch</span>
+          <h1 class="page-title">Let’s <span class="gradient-text">Connect</span></h1>
+          <p class="page-subtitle">
+            Interested in Salesforce, NetSuite, AIML collaborations, or just want to say hello? Send a message straight to my inbox below.
+          </p>
+        </header>
+
+        <section class="contact-grid">
+
+          <!-- Left Column: Direct Contact Info -->
+          <div class="contact-info-stack">
+            <div class="glass-card contact-method-card card-lift">
+              <div class="contact-method-icon"><i class="bi bi-envelope-at"></i></div>
+              <div style="min-width:0;">
+                <div style="font-size:0.76rem;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;">Direct Email</div>
+                <div id="protected-email-display" style="font-weight:600;font-size:0.94rem;word-break:break-all;">Protected Email</div>
+              </div>
+              <button type="button" id="copy-email-btn" class="copy-btn">Copy</button>
+            </div>
+
+            <div class="glass-card contact-method-card card-lift">
+              <div class="contact-method-icon"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <div style="font-size:0.76rem;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;">Location</div>
+                <div style="font-weight:600;font-size:0.95rem;">Nashik, Maharashtra, India</div>
+              </div>
+            </div>
+
+            <a href="https://www.linkedin.com/in/shubham-kharote-73b23218b/" data-protected-link="linkedin" target="_blank" rel="noopener noreferrer" class="glass-card contact-method-card card-lift">
+              <div class="contact-method-icon"><i class="bi bi-linkedin"></i></div>
+              <div>
+                <div style="font-size:0.76rem;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;">LinkedIn</div>
+                <div style="font-weight:600;font-size:0.95rem;">Shubham Kharote</div>
+              </div>
+              <i class="bi bi-box-arrow-up-right" style="margin-left:auto;color:var(--text-muted);"></i>
+            </a>
+
+            <a href="https://github.com/ShubhamKharote" data-protected-link="github" target="_blank" rel="noopener noreferrer" class="glass-card contact-method-card card-lift">
+              <div class="contact-method-icon"><i class="bi bi-github"></i></div>
+              <div>
+                <div style="font-size:0.76rem;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;">GitHub</div>
+                <div style="font-weight:600;font-size:0.95rem;">@ShubhamKharote</div>
+              </div>
+              <i class="bi bi-box-arrow-up-right" style="margin-left:auto;color:var(--text-muted);"></i>
+            </a>
+
+            <div class="glass-card" style="padding:1.25rem 1.35rem;">
+              <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.45rem;">
+                <span class="pulse-dot"></span>
+                <strong style="font-family:var(--font-display);">Software Developer @ LST Consultancy</strong>
+              </div>
+              <p style="color:var(--text-secondary);font-size:0.88rem;">
+                Salesforce (Apex, LWC, Data Cloud, Agentforce) &amp; NetSuite (SuiteScript 2.x) Engineer &bull; Double Star Ranger &bull; Sketch Artist &amp; Gamer.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Direct Email Form -->
+          <div class="glass-card">
+            <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:0.35rem;">
+              Send a Direct Message
+            </h2>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.4rem;">
+              Enter your email and message — it will be routed directly to my personal inbox via a protected relay.
+            </p>
+
+            <form id="direct-contact-form" class="contact-form" novalidate>
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="sender-name" class="form-label">Your Name</label>
+                  <input type="text" id="sender-name" name="name" class="form-control" placeholder="e.g. Alex Verma" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="sender-email" class="form-label">Your Email</label>
+                  <input type="email" id="sender-email" name="email" class="form-control" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message-subject" class="form-label">Subject</label>
+                <input type="text" id="message-subject" name="subject" class="form-control" placeholder="Salesforce / NetSuite / Collaboration / Hello">
+              </div>
+
+              <div class="form-group">
+                <label for="message-body" class="form-label">Message</label>
+                <textarea id="message-body" name="message" class="form-control" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <div id="contact-form-status" class="form-status" role="status" aria-live="polite"></div>
+
+              <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+                <button type="submit" id="contact-submit-btn" class="btn-primary-glow">
+                  <i class="bi bi-send-fill"></i> Send Message
+                </button>
+                <button type="button" id="mailto-fallback-btn" class="btn-secondary-glass">
+                  <i class="bi bi-envelope-open"></i> Open Email App
+                </button>
+              </div>
+
+              <div class="form-footer-note">
+                <span><i class="bi bi-shield-lock"></i> Delivered securely via FormSubmit AJAX relay.</span>
+                <span>Replies go straight to your entered email.</span>
+              </div>
+            </form>
+          </div>
+
+        </section>
+
+      </div>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Shubham Kharote.</span>
+        <a href="index.html" class="text-link-arrow">Back to Home <i class="bi bi-arrow-right"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="assets/js/security.js"></script>
+  <script src="assets/js/interactive-bg.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

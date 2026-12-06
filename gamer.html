@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Gamer Cave — WRECKERSK | Shubham Kharote</title>
+  <meta name="description"
+    content="WRECKERSK Gamer Cave — Gaming setup, favorite games (BGMI, Valorant, COD, Free Fire, GTA V, Asphalt, Chess, Subway Surfers), gear loadout, and @wreckersklive YouTube channel.">
+
+  <link href="assets/img/wreckersk-logo.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body data-page="gamer" class="theme-gamer">
+  <script>
+    localStorage.setItem('sk_interactive_mode', 'gamer');
+  </script>
+  <canvas id="interactive-bg" aria-hidden="true"></canvas>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+    <script src="assets/js/sidebar.js"></script>
+
+    <main class="main-content">
+      <div class="page-wrapper">
+
+        <!-- 1. FIRST VIEW: GAMER CAVE SETUP WITH LEFT/RIGHT NEON WALLS & LOGO -->
+        <section class="gamer-cave-stage" aria-label="Gamer Cave Setup">
+          <!-- Left Wall Neon Tag -->
+          <div class="cave-wall cave-wall-left">
+            <div class="neon-wall-sign">WRECKER SK</div>
+          </div>
+
+          <!-- Center Setup: Logo + Laptop + Controllers + Headset -->
+          <div class="cave-center-setup">
+            <div>
+              <span class="eyebrow-badge" style="margin-bottom:0.85rem;">
+                <i class="bi bi-controller"></i> Welcome to the Gamer Cave
+              </span>
+
+              <div class="cave-logo-halo protected-media">
+                <img src="assets/img/wreckersk-logo.png" alt="WRECKERSK Gamer Logo" draggable="false"
+                  style="width:144px;height:144px;object-fit:contain;">
+              </div>
+
+              <h1
+                style="font-family:var(--font-display);font-size:clamp(1.85rem,3.6vw,2.75rem);letter-spacing:-0.02em;margin-bottom:0.45rem;">
+                WRECKER<span class="gradient-text">SK</span> ARENA
+              </h1>
+              <p style="color:var(--text-secondary);font-size:0.95rem;max-width:48ch;margin:0 auto;">
+                Tactical FPS clutches, high-speed racing, strategy boards, and live gameplay streams from the purple-lit
+                battlestation.
+              </p>
+            </div>
+
+            <!-- Desk & Peripherals Rig -->
+            <div class="cave-desk-rig" aria-hidden="true">
+              <div class="desk-gear-row">
+                <!-- Gaming Controller SVG -->
+                <div class="gear-svg-item" title="Dual-Analog Wireless Controller">
+                  <svg width="96" height="68" viewBox="0 0 110 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M22 22C28 16 42 16 55 18C68 16 82 16 88 22C98 32 103 54 96 65C90 73 79 69 72 56C68 50 62 49 55 49C48 49 42 50 38 56C31 69 20 73 14 65C7 54 12 32 22 22Z"
+                      fill="#180D2B" stroke="#C084FC" stroke-width="2.2" />
+                    <path d="M27 32V42M22 37H32" stroke="#E9D5FF" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="80" cy="31" r="2.6" fill="#C084FC" />
+                    <circle cx="86" cy="37" r="2.6" fill="#A855F7" />
+                    <circle cx="80" cy="43" r="2.6" fill="#E9D5FF" />
+                    <circle cx="74" cy="37" r="2.6" fill="#9333EA" />
+                    <circle cx="43" cy="41" r="6" fill="#2A174A" stroke="#C084FC" stroke-width="1.8" />
+                    <circle cx="67" cy="41" r="6" fill="#2A174A" stroke="#C084FC" stroke-width="1.8" />
+                    <rect x="49" y="25" width="12" height="5" rx="2.5" fill="#A855F7" />
+                  </svg>
+                </div>
+
+                <!-- Gaming Laptop SVG -->
+                <div class="gear-svg-item" title="Gaming Laptop Rig">
+                  <svg width="196" height="122" viewBox="0 0 210 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="24" y="10" width="162" height="92" rx="9" fill="#120924" stroke="#C084FC"
+                      stroke-width="2.4" />
+                    <rect x="33" y="19" width="144" height="74" rx="4" fill="#1F0F3D" />
+                    <!-- Screen HUD -->
+                    <path d="M46 78L76 46L102 64L134 32L164 56" stroke="#C084FC" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="105" cy="54" r="16" stroke="#A855F7" stroke-width="1.5" stroke-dasharray="4 3" />
+                    <text x="105" y="58" text-anchor="middle" fill="#F3E8FF" font-size="10" font-family="monospace"
+                      font-weight="bold">SK</text>
+                    <!-- Laptop Keyboard Base -->
+                    <path d="M10 105H200L207 120C207 123 204 125 200 125H10C6 125 3 123 3 120L10 105Z" fill="#1A0E33"
+                      stroke="#A855F7" stroke-width="2" />
+                    <rect x="78" y="114" width="54" height="6" rx="3" fill="#9333EA" />
+                    <line x1="30" y1="110" x2="180" y2="110" stroke="#C084FC" stroke-width="1.6"
+                      stroke-dasharray="6 4" />
+                  </svg>
+                </div>
+
+                <!-- Gaming Headset SVG -->
+                <div class="gear-svg-item" title="Surround Gaming Headset">
+                  <svg width="88" height="92" viewBox="0 0 96 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Stand -->
+                    <path d="M48 22V88M30 88H66" stroke="#6B21A8" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Headband -->
+                    <path d="M18 52C18 30 31 16 48 16C65 16 78 30 78 52" stroke="#C084FC" stroke-width="5"
+                      stroke-linecap="round" />
+                    <!-- Earcups -->
+                    <rect x="11" y="45" width="15" height="28" rx="7" fill="#1A0E33" stroke="#C084FC"
+                      stroke-width="2.2" />
+                    <rect x="70" y="45" width="15" height="28" rx="7" fill="#1A0E33" stroke="#C084FC"
+                      stroke-width="2.2" />
+                    <circle cx="18.5" cy="59" r="3.5" fill="#A855F7" />
+                    <circle cx="77.5" cy="59" r="3.5" fill="#A855F7" />
+                    <!-- Mic Boom -->
+                    <path d="M19 72C22 82 32 84 42 82" stroke="#E9D5FF" stroke-width="2.2" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="cave-desk-surface"></div>
+            </div>
+          </div>
+
+          <!-- Right Wall Neon Tag -->
+          <div class="cave-wall cave-wall-right">
+            <div class="neon-wall-sign">WRECKERSK</div>
+          </div>
+        </section>
+
+        <!-- 2. GAMES ROSTER -->
+        <section class="home-section-block" style="margin-top:2rem;">
+          <div class="section-kicker">Game Rotation</div>
+          <h2 class="section-heading">Games I <span class="gradient-text">Play</span></h2>
+
+          <div class="games-grid">
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Action &bull; Battle Royale</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">BGMI</h3>
+              <p class="bento-text" style="margin-bottom:0;">Squad tactics, hot-drops, and clutch circle rotations.</p>
+            </article>
+
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Tactical FPS</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">Valorant</h3>
+              <p class="bento-text" style="margin-bottom:0;">Precision aim duels, utility setups, and competitive ranked
+                play.</p>
+            </article>
+
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Action FPS</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">Call of Duty (COD)</h3>
+              <p class="bento-text" style="margin-bottom:0;">Fast-paced multiplayer gunfights and Warzone loadouts.</p>
+            </article>
+
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Action &bull; Survival</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">Free Fire</h3>
+              <p class="bento-text" style="margin-bottom:0;">Quick reflex action rounds and squad rush strategies.</p>
+            </article>
+
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Open-World Action</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">GTA V</h3>
+              <p class="bento-text" style="margin-bottom:0;">Heists, Los Santos exploration, and co-op chaos.</p>
+            </article>
+
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Arcade Racing</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">Asphalt</h3>
+              <p class="bento-text" style="margin-bottom:0;">High-octane nitro drifts and stunt racing runs.</p>
+            </article>
+
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Strategy</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">Chess</h3>
+              <p class="bento-text" style="margin-bottom:0;">Sharp tactical puzzles, openings, and endgame calculation.
+              </p>
+            </article>
+
+            <article class="glass-card game-tile card-lift">
+              <span class="game-genre-pill">Endless Runner</span>
+              <h3 class="bento-title" style="margin-bottom:0.15rem;">Subway Surfers</h3>
+              <p class="bento-text" style="margin-bottom:0;">High-score reflex runs and quick session resets.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. CAVE HARDWARE LOADOUT 
+        <section class="home-section-block">
+          <div class="section-kicker">Hardware Loadout</div>
+          <h2 class="section-heading">Cave <span class="gradient-text">Gear</span></h2>
+
+          <div class="gear-grid-3">
+            <article class="glass-card card-lift">
+              <div class="bento-card-head">
+                <div class="bento-icon"><i class="bi bi-laptop"></i></div>
+                <span class="tech-tag accent">Primary Rig</span>
+              </div>
+              <h3 class="bento-title">Gaming Laptop</h3>
+              <p class="bento-text" style="margin-bottom:0;">
+                High-refresh battleground display powering both Valorant/GTA V sessions and heavy development builds.
+              </p>
+            </article>
+
+            <article class="glass-card card-lift">
+              <div class="bento-card-head">
+                <div class="bento-icon"><i class="bi bi-controller"></i></div>
+                <span class="tech-tag accent">Input</span>
+              </div>
+              <h3 class="bento-title">Gaming Controllers</h3>
+              <p class="bento-text" style="margin-bottom:0;">
+                Precision dual-analog controllers tuned for Asphalt racing lines, GTA V driving, and couch co-op sessions.
+              </p>
+            </article>
+
+            <article class="glass-card card-lift">
+              <div class="bento-card-head">
+                <div class="bento-icon"><i class="bi bi-headphones"></i></div>
+                <span class="tech-tag accent">Audio</span>
+              </div>
+              <h3 class="bento-title">Surround Headset</h3>
+              <p class="bento-text" style="margin-bottom:0;">
+                Directional spatial audio for pinpointing footsteps in BGMI, Valorant, and Call of Duty.
+              </p>
+            </article>
+          </div>
+        </section>
+        -->
+
+        <!-- 4. LAST SECTION: YOUTUBE CHANNEL MONITOR WINDOW -->
+        <section class="home-section-block" aria-label="YouTube Channel Window">
+          <div class="section-kicker">Live Showcase Window</div>
+          <h2 class="section-heading">WRECKERSK <span class="gradient-text">YouTube Channel</span></h2>
+
+          <div class="yt-monitor-shell">
+            <div class="yt-window-bar">
+              <div class="yt-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="yt-url-pill">
+                <i class="bi bi-lock-fill" style="margin-right:0.35rem;"></i>
+                youtube.com/@wreckersklive
+              </div>
+              <a href="https://www.youtube.com/@wreckersklive" data-protected-link="youtube" target="_blank"
+                rel="noopener noreferrer" class="project-btn">
+                <i class="bi bi-box-arrow-up-right"></i> Visit
+              </a>
+            </div>
+
+            <div class="yt-channel-banner">
+              <div class="yt-channel-id">
+                <img src="assets/img/wreckersk-logo.png" alt="WRECKERSK Channel Avatar" draggable="false">
+                <div>
+                  <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;">
+                    WRECKERSK LIVE
+                  </div>
+                  <div style="font-family:var(--font-mono);font-size:0.84rem;color:var(--peach-gold);">
+                    @wreckersklive &bull; Gaming Streams &amp; Highlights
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://www.youtube.com/@wreckersklive" data-protected-link="youtube" target="_blank"
+                rel="noopener noreferrer" class="btn-primary-glow">
+                <i class="bi bi-youtube"></i> Open @wreckersklive
+              </a>
+            </div>
+
+            <div class="yt-feed-grid">
+              <a href="https://www.youtube.com/@wreckersklive" data-protected-link="youtube" target="_blank"
+                rel="noopener noreferrer" class="yt-video-card">
+                <div class="yt-thumb-sim">
+                  <i class="bi bi-play-circle-fill"></i>
+                  <span>FPS CLUTCHES // VALORANT &amp; COD</span>
+                </div>
+                <strong style="font-family:var(--font-display);">Tactical Ranked Highlights</strong>
+                <span style="font-size:0.82rem;color:var(--text-secondary);">Watch live &amp; recorded gameplay on
+                  @wreckersklive</span>
+              </a>
+
+              <a href="https://www.youtube.com/@wreckersklive" data-protected-link="youtube" target="_blank"
+                rel="noopener noreferrer" class="yt-video-card">
+                <div class="yt-thumb-sim">
+                  <i class="bi bi-play-circle-fill"></i>
+                  <span>BATTLE ROYALE // BGMI &amp; FREE FIRE</span>
+                </div>
+                <strong style="font-family:var(--font-display);">Squad Survival Runs</strong>
+                <span style="font-size:0.82rem;color:var(--text-secondary);">Watch live &amp; recorded gameplay on
+                  @wreckersklive</span>
+              </a>
+
+              <a href="https://www.youtube.com/@wreckersklive" data-protected-link="youtube" target="_blank"
+                rel="noopener noreferrer" class="yt-video-card">
+                <div class="yt-thumb-sim">
+                  <i class="bi bi-play-circle-fill"></i>
+                  <span>OPEN WORLD &amp; SPEED // GTA V &amp; ASPHALT</span>
+                </div>
+                <strong style="font-family:var(--font-display);">Heists &amp; Drift Runs</strong>
+                <span style="font-size:0.82rem;color:var(--text-secondary);">Watch live &amp; recorded gameplay on
+                  @wreckersklive</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 WRECKERSK &bull; Shubham Kharote.</span>
+        <a href="index.html" class="text-link-arrow">Back to Portfolio Home <i class="bi bi-arrow-right"></i></a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="assets/js/security.js"></script>
+  <script src="assets/js/interactive-bg.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
