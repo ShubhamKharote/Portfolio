@@ -249,13 +249,15 @@
   }
 
   const leftSign = createNeonWallSign('WRECKERSK');
-  leftSign.position.set(-1.92, 1.65, -0.68);
+  leftSign.position.set(-1.86, 1.68, -1.05);
   leftSign.rotation.y = Math.PI / 2 - 0.24;
+  leftSign.scale.setScalar(0.86);
   scene.add(leftSign);
 
   const rightSign = createNeonWallSign('WRECKERSK');
-  rightSign.position.set(1.92, 1.65, -0.68);
+  rightSign.position.set(1.86, 1.68, -1.05);
   rightSign.rotation.y = -Math.PI / 2 + 0.24;
+  rightSign.scale.setScalar(0.86);
   scene.add(rightSign);
 
   // 4. Center Backlit WRECKERSK Crest Emblem
