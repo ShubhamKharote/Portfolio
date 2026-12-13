@@ -11,7 +11,7 @@
   <link href="assets/img/sk.png" rel="icon">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&family=Share+Tech+Mono&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
   <link href="assets/css/style.css" rel="stylesheet">
 </head>
@@ -30,6 +30,7 @@
         <!-- First Viewport: Spacious, Decluttered Hero Stage -->
         <section class="hero-stage">
           <div class="glass-card hero-main-card">
+            <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
             <div class="hero-copy-col">
               <div>
                 <span class="eyebrow-badge">
@@ -140,7 +141,7 @@
               </div>
               <h3 class="bento-title">Beyond Code: Sketch &amp; Play</h3>
               <p class="bento-text">
-                Sketch artist and competitive gamer—switch to <strong>Gamer</strong> mode in the sidebar to enter the purple-lit <strong>Gamer Cave</strong>.
+                Sketch artist and competitive gamer—switch to <strong>Gamer</strong> mode in the sidebar to enter the interactive 3D <strong>Gamer Cave</strong>.
               </p>
               <a href="about.html#creative-studio" class="text-link-arrow">
                 Meet the creative side <i class="bi bi-arrow-right"></i>
@@ -160,6 +161,8 @@
 
   <script src="assets/js/security.js"></script>
   <script src="assets/js/interactive-bg.js"></script>
+  <script src="assets/vendor/three/three-bundle.min.js"></script>
+  <script src="assets/js/hero-3d.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 

@@ -8,3 +8,7 @@
 Thumbs.db
 .vscode/
 node_modules/
+
+# Local AI agent skills tooling
+.agents/
+skills-lock.json

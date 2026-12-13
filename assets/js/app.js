@@ -101,17 +101,31 @@
   }
 
   /* ========================================================================
-     3. Glass Card Mouse Spotlight Tracking
+     3. Glass Card Mouse Spotlight & Subtle 3D Tilt
      ======================================================================== */
   function initCardSpotlights() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('.glass-card').forEach((card) => {
+      const canTilt = !reducedMotion && card.classList.contains('card-lift');
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty('--mouse-x', x.toFixed(1) + '%');
-        card.style.setProperty('--mouse-y', y.toFixed(1) + '%');
+        const xRatio = (e.clientX - rect.left) / rect.width;
+        const yRatio = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mouse-x', (xRatio * 100).toFixed(1) + '%');
+        card.style.setProperty('--mouse-y', (yRatio * 100).toFixed(1) + '%');
+
+        if (canTilt) {
+          const rotY = (xRatio - 0.5) * 5.5;
+          const rotX = (0.5 - yRatio) * 5.5;
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+        }
       });
+
+      if (canTilt) {
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      }
     });
   }
 

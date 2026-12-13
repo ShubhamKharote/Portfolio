@@ -45,9 +45,9 @@
   --shadow-glass: 0 22px 50px rgba(6, 11, 10, 0.55);
   --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
 }
 
 *,
@@ -100,64 +100,84 @@ img {
 }
 
 /* ==========================================================================
-   Gamer Mode Theme (Purple & Obsidian Black)
+   Gamer Mode Theme (Teal & Turquoise Palette + Funky Gaming Typography)
+   Swatches: #5A7D7A | #40E0D0 | #5F8A8B | #57A1A0 | #82CBB2 | #00A693 | #48D1CC | #0A7E8C
    ========================================================================== */
 body.theme-gamer {
-  --bg-base: #07040e;
-  --bg-deep: #11091f;
-  --bg-surface: rgba(21, 12, 38, 0.72);
-  --bg-surface-strong: rgba(16, 9, 29, 0.92);
-  --bg-surface-hover: rgba(126, 34, 206, 0.22);
+  --font-display: 'Audiowide', system-ui, sans-serif;
+  --font-sans: 'Oxanium', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', ui-monospace, monospace;
 
-  --teal-deep: #6b21a8;
-  --slate-pine: #1a102b;
-  --sand-bronze: #a855f7;
-  --peach-gold: #c084fc;
-  --mint-mist: #f3e8ff;
+  --bg-base: #041012;
+  --bg-deep: #07191c;
+  --bg-surface: rgba(10, 32, 36, 0.72);
+  --bg-surface-strong: rgba(6, 22, 25, 0.92);
+  --bg-surface-hover: rgba(0, 166, 147, 0.2);
 
-  --border-subtle: rgba(192, 132, 252, 0.16);
-  --border-strong: rgba(168, 85, 247, 0.34);
-  --border-glow: rgba(192, 132, 252, 0.65);
+  --teal-deep: #0A7E8C;
+  --slate-pine: #5A7D7A;
+  --sand-bronze: #57A1A0;
+  --peach-gold: #40E0D0;
+  --mint-mist: #82CBB2;
 
-  --text-primary: #f5edff;
-  --text-secondary: rgba(233, 213, 255, 0.78);
-  --text-muted: rgba(216, 180, 254, 0.52);
+  --border-subtle: rgba(95, 138, 139, 0.24);
+  --border-strong: rgba(72, 209, 204, 0.42);
+  --border-glow: rgba(64, 224, 208, 0.78);
 
-  --accent-warm: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
-  --accent-gradient-soft: linear-gradient(135deg, rgba(147, 51, 234, 0.34) 0%, rgba(192, 132, 252, 0.14) 100%);
+  --text-primary: #e2faf7;
+  --text-secondary: rgba(130, 203, 178, 0.88);
+  --text-muted: rgba(95, 138, 139, 0.78);
+
+  --accent-warm: linear-gradient(135deg, #40E0D0 0%, #48D1CC 52%, #00A693 100%);
+  --accent-gradient-soft: linear-gradient(135deg, rgba(10, 126, 140, 0.36) 0%, rgba(64, 224, 208, 0.14) 100%);
 }
 
 body.theme-gamer .sidebar {
-  background: rgba(11, 6, 22, 0.88);
+  background: rgba(5, 18, 20, 0.88);
 }
 
 body.theme-gamer .bg-atmosphere {
   background:
-    radial-gradient(circle at 18% 20%, rgba(147, 51, 234, 0.24), transparent 46%),
-    radial-gradient(circle at 82% 76%, rgba(192, 132, 252, 0.14), transparent 44%),
-    radial-gradient(circle at 50% 50%, rgba(24, 12, 46, 0.45), transparent 72%);
+    radial-gradient(circle at 18% 20%, rgba(64, 224, 208, 0.16), transparent 48%),
+    radial-gradient(circle at 82% 76%, rgba(10, 126, 140, 0.24), transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(0, 166, 147, 0.12), transparent 72%);
 }
 
 body.theme-gamer .btn-primary-glow {
-  color: #0b0516;
-  box-shadow: 0 10px 28px rgba(147, 51, 234, 0.38);
+  color: #031113;
+  box-shadow: 0 10px 28px rgba(64, 224, 208, 0.32);
 }
 
 body.theme-gamer .btn-primary-glow:hover {
-  box-shadow: 0 14px 36px rgba(192, 132, 252, 0.52);
+  box-shadow: 0 14px 36px rgba(64, 224, 208, 0.52);
 }
 
 body.theme-gamer .btn-secondary-glass {
-  background: rgba(147, 51, 234, 0.18);
+  background: rgba(10, 126, 140, 0.22);
 }
 
 body.theme-gamer .btn-secondary-glass:hover {
-  background: rgba(147, 51, 234, 0.34);
+  background: rgba(0, 166, 147, 0.34);
 }
 
 body.theme-gamer .skill-fill {
-  background: linear-gradient(90deg, #581c87 0%, #9333ea 55%, #d8b4fe 100%);
-  box-shadow: 0 0 14px rgba(192, 132, 252, 0.45);
+  background: linear-gradient(90deg, #0A7E8C 0%, #00A693 52%, #40E0D0 100%);
+  box-shadow: 0 0 14px rgba(64, 224, 208, 0.45);
+}
+
+/* Subtle 3D Hero Canvas Layer */
+.hero-main-card {
+  position: relative;
+}
+
+#hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
 }
 
 button {
@@ -1838,20 +1858,124 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   GAMER CAVE PAGE (gamer.html)
+   GAMER CAVE PAGE (3D THREE.JS STAGE + TEAL / TURQUOISE THEME)
    ========================================================================== */
-.gamer-cave-stage {
+.gamer-cave-3d-wrap {
   position: relative;
-  min-height: 540px;
+  height: 580px;
   border-radius: var(--radius-lg);
-  background: radial-gradient(circle at 50% 34%, rgba(147, 51, 234, 0.24), rgba(9, 5, 18, 0.94) 68%);
-  border: 1px solid rgba(192, 132, 252, 0.32);
-  box-shadow: 0 28px 70px rgba(4, 2, 10, 0.85), inset 0 0 80px rgba(147, 51, 234, 0.14);
+  background: radial-gradient(circle at 50% 35%, rgba(0, 166, 147, 0.2), rgba(4, 16, 18, 0.96) 72%);
+  border: 1px solid rgba(72, 209, 204, 0.38);
+  box-shadow: 0 28px 70px rgba(2, 9, 10, 0.88), inset 0 0 80px rgba(64, 224, 208, 0.09);
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 165px 1fr 165px;
-  align-items: stretch;
   margin-bottom: 3rem;
+}
+
+#gamer-cave-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#gamer-cave-3d:active {
+  cursor: grabbing;
+}
+
+.cave-hud-top {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cave-hud-top > * {
+  pointer-events: auto;
+}
+
+.cave-vantage-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-full);
+  background: rgba(4, 16, 18, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(72, 209, 204, 0.32);
+}
+
+.cave-vantage-btn {
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.cave-vantage-btn:hover {
+  color: #e2faf7;
+}
+
+.cave-vantage-btn.active {
+  background: #40E0D0;
+  color: #031113;
+}
+
+.cave-hud-bottom {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cave-title-chip {
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(4, 16, 18, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(72, 209, 204, 0.32);
+}
+
+.cave-drag-hint {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(4, 16, 18, 0.8);
+  border: 1px solid rgba(72, 209, 204, 0.28);
+  color: var(--text-secondary);
+}
+
+.cave-fallback-stage {
+  display: none;
+}
+
+.gamer-cave-3d-wrap.is-fallback .cave-fallback-stage {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 155px 1fr 155px;
+  align-items: stretch;
+  z-index: 2;
 }
 
 /* Perspective Left & Right Cave Walls */
@@ -1862,38 +1986,37 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   padding: 1.5rem 0.75rem;
-  background: linear-gradient(180deg, rgba(24, 12, 46, 0.92), rgba(9, 5, 17, 0.98));
+  background: linear-gradient(180deg, rgba(10, 42, 46, 0.92), rgba(4, 16, 18, 0.98));
 }
 
 .cave-wall-left {
-  border-right: 1px solid rgba(168, 85, 247, 0.25);
-  box-shadow: inset -18px 0 36px rgba(147, 51, 234, 0.14);
+  border-right: 1px solid rgba(72, 209, 204, 0.28);
+  box-shadow: inset -18px 0 36px rgba(0, 166, 147, 0.14);
 }
 
 .cave-wall-right {
-  border-left: 1px solid rgba(168, 85, 247, 0.25);
-  box-shadow: inset 18px 0 36px rgba(147, 51, 234, 0.14);
+  border-left: 1px solid rgba(72, 209, 204, 0.28);
+  box-shadow: inset 18px 0 36px rgba(0, 166, 147, 0.14);
 }
 
 .neon-wall-sign {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.35rem;
-  letter-spacing: 0.22em;
+  font-size: 1.3rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   writing-mode: vertical-rl;
   padding: 1rem 0.65rem;
   border-radius: 14px;
-  border: 1.5px solid rgba(216, 180, 254, 0.55);
-  color: #f3e8ff;
-  background: rgba(88, 28, 135, 0.28);
+  border: 1.5px solid rgba(64, 224, 208, 0.68);
+  color: #e2faf7;
+  background: rgba(10, 126, 140, 0.34);
   text-shadow:
-    0 0 8px rgba(192, 132, 252, 0.95),
-    0 0 22px rgba(147, 51, 234, 0.9),
-    0 0 42px rgba(147, 51, 234, 0.7);
+    0 0 8px rgba(64, 224, 208, 0.95),
+    0 0 22px rgba(0, 166, 147, 0.85);
   box-shadow:
-    0 0 24px rgba(147, 51, 234, 0.35),
-    inset 0 0 18px rgba(192, 132, 252, 0.2);
+    0 0 24px rgba(64, 224, 208, 0.28),
+    inset 0 0 18px rgba(72, 209, 204, 0.18);
 }
 
 .cave-wall-left .neon-wall-sign {
@@ -1904,70 +2027,14 @@ textarea.form-control {
   transform: skewY(4deg);
 }
 
-/* Center Setup Stage */
 .cave-center-setup {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 2.25rem 1.75rem 0;
+  justify-content: center;
+  padding: 2rem 1.5rem;
   text-align: center;
-}
-
-.cave-logo-halo {
-  width: 152px;
-  height: 152px;
-  margin: 0 auto 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.28), transparent 70%);
-  filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.6));
-  animation: floatLogo 4.5s ease-in-out infinite;
-}
-
-@keyframes floatLogo {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
-.cave-desk-rig {
-  width: 100%;
-  max-width: 680px;
-  margin-top: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.desk-gear-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 2.25rem;
-  width: 100%;
-  padding: 0 1rem;
-  z-index: 2;
-}
-
-.gear-svg-item {
-  transition: transform 0.3s var(--transition-smooth), filter 0.3s ease;
-}
-
-.gear-svg-item:hover {
-  transform: translateY(-6px) scale(1.04);
-  filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.7));
-}
-
-.cave-desk-surface {
-  width: 100%;
-  height: 24px;
-  border-radius: 12px 12px 0 0;
-  background: linear-gradient(180deg, #2a184a 0%, #120922 100%);
-  border-top: 2px solid rgba(192, 132, 252, 0.72);
-  box-shadow: 0 -6px 28px rgba(147, 51, 234, 0.45);
 }
 
 /* Games Grid */
@@ -1991,25 +2058,25 @@ textarea.form-control {
   font-size: 0.69rem;
   padding: 0.22rem 0.6rem;
   border-radius: var(--radius-full);
-  background: rgba(147, 51, 234, 0.22);
-  border: 1px solid rgba(192, 132, 252, 0.35);
-  color: #e9d5ff;
+  background: rgba(0, 166, 147, 0.22);
+  border: 1px solid rgba(72, 209, 204, 0.42);
+  color: #82CBB2;
 }
 
 /* Loadout Gear Cards */
-.gear-grid-3 {
+.gear-grid-4 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.35rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
   margin-bottom: 3rem;
 }
 
 /* YouTube Monitor Window (Last section of Gamer Cave) */
 .yt-monitor-shell {
   border-radius: var(--radius-lg);
-  background: #0d0718;
-  border: 2px solid rgba(168, 85, 247, 0.48);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 42px rgba(147, 51, 234, 0.24);
+  background: #051214;
+  border: 2px solid rgba(64, 224, 208, 0.45);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 42px rgba(0, 166, 147, 0.2);
   overflow: hidden;
 }
 
@@ -2019,8 +2086,8 @@ textarea.form-control {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.8rem 1.2rem;
-  background: rgba(28, 15, 50, 0.95);
-  border-bottom: 1px solid rgba(192, 132, 252, 0.22);
+  background: rgba(10, 36, 40, 0.95);
+  border-bottom: 1px solid rgba(72, 209, 204, 0.24);
 }
 
 .yt-dots {
@@ -2032,22 +2099,22 @@ textarea.form-control {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: rgba(192, 132, 252, 0.42);
+  background: rgba(72, 209, 204, 0.45);
 }
 .yt-dots span:first-child { background: #ef4444; }
 .yt-dots span:nth-child(2) { background: #f59e0b; }
-.yt-dots span:nth-child(3) { background: #a855f7; }
+.yt-dots span:nth-child(3) { background: #40E0D0; }
 
 .yt-url-pill {
   flex: 1;
   max-width: 440px;
   padding: 0.34rem 0.9rem;
   border-radius: 999px;
-  background: rgba(7, 4, 14, 0.75);
-  border: 1px solid rgba(192, 132, 252, 0.22);
+  background: rgba(4, 16, 18, 0.8);
+  border: 1px solid rgba(72, 209, 204, 0.28);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: #d8b4fe;
+  color: #82CBB2;
   text-align: center;
   user-select: none;
 }
@@ -2055,14 +2122,14 @@ textarea.form-control {
 .yt-channel-banner {
   padding: 2rem;
   background:
-    radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.28), transparent 45%),
-    linear-gradient(135deg, #160b2c 0%, #090512 100%);
+    radial-gradient(circle at 80% 25%, rgba(64, 224, 208, 0.2), transparent 46%),
+    linear-gradient(135deg, #0a2529 0%, #041012 100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.5rem;
-  border-bottom: 1px solid rgba(192, 132, 252, 0.16);
+  border-bottom: 1px solid rgba(72, 209, 204, 0.18);
 }
 
 .yt-channel-id {
@@ -2075,8 +2142,8 @@ textarea.form-control {
   width: 74px;
   height: 74px;
   border-radius: 50%;
-  border: 2px solid #c084fc;
-  background: #0d0718;
+  border: 2px solid #40E0D0;
+  background: #051214;
   padding: 4px;
 }
 
@@ -2090,8 +2157,8 @@ textarea.form-control {
 .yt-video-card {
   padding: 1rem;
   border-radius: var(--radius-md);
-  background: rgba(24, 13, 44, 0.65);
-  border: 1px solid rgba(192, 132, 252, 0.2);
+  background: rgba(10, 32, 36, 0.72);
+  border: 1px solid rgba(72, 209, 204, 0.24);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -2099,28 +2166,28 @@ textarea.form-control {
 }
 
 .yt-video-card:hover {
-  border-color: #c084fc;
+  border-color: #40E0D0;
   transform: translateY(-3px);
 }
 
 .yt-thumb-sim {
   aspect-ratio: 16 / 9;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(14, 8, 28, 0.92));
-  border: 1px solid rgba(192, 132, 252, 0.22);
+  background: linear-gradient(135deg, rgba(10, 126, 140, 0.34), rgba(4, 16, 18, 0.94));
+  border: 1px solid rgba(72, 209, 204, 0.26);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  color: #f3e8ff;
+  color: #e2faf7;
   font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 
 .yt-thumb-sim i {
   font-size: 2rem;
-  color: #c084fc;
+  color: #40E0D0;
 }
 
 /* ==========================================================================
@@ -2140,7 +2207,7 @@ textarea.form-control {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .gamer-cave-stage {
+  .gamer-cave-3d-wrap.is-fallback .cave-fallback-stage {
     grid-template-columns: 100px 1fr 100px;
   }
 
@@ -2156,7 +2223,7 @@ textarea.form-control {
   .bento-grid-3,
   .projects-grid,
   .publications-grid,
-  .gear-grid-3,
+  .gear-grid-4,
   .yt-feed-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2230,7 +2297,11 @@ textarea.form-control {
     display: none;
   }
 
-  .gamer-cave-stage {
+  .gamer-cave-3d-wrap {
+    height: 460px;
+  }
+
+  .gamer-cave-3d-wrap.is-fallback .cave-fallback-stage {
     grid-template-columns: 1fr;
   }
 
@@ -2260,7 +2331,7 @@ textarea.form-control {
   .info-kv-grid,
   .stats-row-4,
   .games-grid,
-  .gear-grid-3,
+  .gear-grid-4,
   .yt-feed-grid {
     grid-template-columns: 1fr;
   }

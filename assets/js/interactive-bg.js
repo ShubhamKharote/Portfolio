@@ -58,10 +58,10 @@
   function initShards() {
     const count = Math.max(24, Math.min(52, Math.floor((width * height) / 26000)));
     const colors = [
-      'rgba(147, 51, 234, 0.58)',
-      'rgba(192, 132, 252, 0.48)',
-      'rgba(168, 85, 247, 0.45)',
-      'rgba(243, 232, 255, 0.25)'
+      'rgba(64, 224, 208, 0.58)',
+      'rgba(0, 166, 147, 0.55)',
+      'rgba(72, 209, 204, 0.5)',
+      'rgba(130, 203, 178, 0.35)'
     ];
     shards = [];
     for (let i = 0; i < count; i++) {
@@ -204,9 +204,9 @@
       grad.addColorStop(0.5, 'rgba(17, 100, 102, 0.09)');
       grad.addColorStop(1, 'rgba(16, 23, 22, 0)');
     } else {
-      grad.addColorStop(0, mouse.active ? 'rgba(168, 85, 247, 0.22)' : 'rgba(147, 51, 234, 0.1)');
-      grad.addColorStop(0.45, 'rgba(88, 28, 135, 0.12)');
-      grad.addColorStop(1, 'rgba(7, 4, 14, 0)');
+      grad.addColorStop(0, mouse.active ? 'rgba(64, 224, 208, 0.18)' : 'rgba(0, 166, 147, 0.09)');
+      grad.addColorStop(0.45, 'rgba(10, 126, 140, 0.16)');
+      grad.addColorStop(1, 'rgba(4, 16, 18, 0)');
     }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
@@ -317,7 +317,7 @@
   function renderGamerMode(time) {
     // 1. Subtle Tactical Grid Lines
     const gridStep = 84;
-    ctx.strokeStyle = 'rgba(192, 132, 252, 0.05)';
+    ctx.strokeStyle = 'rgba(72, 209, 204, 0.06)';
     ctx.lineWidth = 1;
     for (let x = 0; x < width; x += gridStep) {
       ctx.beginPath();
@@ -356,8 +356,8 @@
         const targetAngle = Math.atan2(dy, dx);
         s.rot += (targetAngle - s.rot) * 0.14;
 
-        const alpha = ((1 - dist / 175) * 0.48).toFixed(3);
-        ctx.strokeStyle = `rgba(192, 132, 252, ${alpha})`;
+        const alpha = ((1 - dist / 175) * 0.5).toFixed(3);
+        ctx.strokeStyle = `rgba(64, 224, 208, ${alpha})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(s.x, s.y);
@@ -370,8 +370,8 @@
       ctx.save();
       ctx.translate(s.x, s.y);
       ctx.rotate(s.rot);
-      ctx.strokeStyle = locked ? 'rgba(216, 180, 254, 0.9)' : s.color;
-      ctx.fillStyle = locked ? 'rgba(147, 51, 234, 0.35)' : 'rgba(24, 12, 46, 0.32)';
+      ctx.strokeStyle = locked ? 'rgba(64, 224, 208, 0.92)' : s.color;
+      ctx.fillStyle = locked ? 'rgba(0, 166, 147, 0.28)' : 'rgba(10, 32, 36, 0.42)';
       ctx.lineWidth = locked ? 1.6 : 1.1;
 
       ctx.beginPath();
@@ -394,7 +394,7 @@
       const spin = time * 0.0018;
       ctx.save();
       ctx.translate(mouse.smoothX, mouse.smoothY);
-      ctx.strokeStyle = 'rgba(192, 132, 252, 0.55)';
+      ctx.strokeStyle = 'rgba(64, 224, 208, 0.65)';
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.arc(0, 0, r, spin, spin + Math.PI * 0.65);
@@ -414,7 +414,7 @@
         hudWaves.splice(i, 1);
         continue;
       }
-      ctx.strokeStyle = `rgba(192, 132, 252, ${w.alpha.toFixed(3)})`;
+      ctx.strokeStyle = `rgba(72, 209, 204, ${w.alpha.toFixed(3)})`;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       for (let k = 0; k <= 6; k++) {
@@ -439,7 +439,7 @@
         pixelSparks.splice(i, 1);
         continue;
       }
-      ctx.fillStyle = `rgba(216, 180, 254, ${sp.alpha.toFixed(3)})`;
+      ctx.fillStyle = `rgba(130, 203, 178, ${sp.alpha.toFixed(3)})`;
       ctx.fillRect(sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size, sp.size);
     }
   }
@@ -477,6 +477,8 @@
     document.querySelectorAll('[data-bg-mode]').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-bg-mode') === mode);
     });
+
+    window.dispatchEvent(new CustomEvent('sk:modechange', { detail: mode }));
 
     if (mode === 'artist' && document.body.getAttribute('data-page') === 'gamer') {
       window.location.href = 'index.html';
