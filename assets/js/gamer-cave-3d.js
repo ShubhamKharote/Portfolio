@@ -85,16 +85,16 @@
   scene.background = new THREE.Color(0x041012);
   scene.fog = new THREE.FogExp2(0x041012, 0.062);
 
-  const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 40);
-  camera.position.set(0, 1.62, 3.65);
+  const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 40);
+  camera.position.set(0, 1.56, 3.85);
 
   const controls = new THREE.OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.065;
   controls.enablePan = false;
-  controls.target.set(0, 1.05, -0.35);
+  controls.target.set(0, 1.12, -0.45);
   controls.minDistance = 1.1;
-  controls.maxDistance = 5.1;
+  controls.maxDistance = 5.2;
   controls.minPolarAngle = Math.PI * 0.2;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minAzimuthAngle = -Math.PI * 0.35;
@@ -181,14 +181,14 @@
   scene.add(backWall);
 
   const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.3, 4.5), darkWallMat);
-  leftWall.position.set(-2.55, 1.65, 0.25);
-  leftWall.rotation.y = 0.14;
+  leftWall.position.set(-2.22, 1.65, 0.15);
+  leftWall.rotation.y = -0.22;
   leftWall.receiveShadow = true;
   scene.add(leftWall);
 
   const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.3, 4.5), darkWallMat);
-  rightWall.position.set(2.55, 1.65, 0.25);
-  rightWall.rotation.y = -0.14;
+  rightWall.position.set(2.22, 1.65, 0.15);
+  rightWall.rotation.y = 0.22;
   rightWall.receiveShadow = true;
   scene.add(rightWall);
 
@@ -249,13 +249,13 @@
   }
 
   const leftSign = createNeonWallSign('WRECKERSK');
-  leftSign.position.set(-2.36, 1.72, -0.35);
-  leftSign.rotation.y = Math.PI / 2 + 0.14;
+  leftSign.position.set(-1.92, 1.65, -0.68);
+  leftSign.rotation.y = Math.PI / 2 - 0.24;
   scene.add(leftSign);
 
   const rightSign = createNeonWallSign('WRECKERSK');
-  rightSign.position.set(2.36, 1.72, -0.35);
-  rightSign.rotation.y = -Math.PI / 2 - 0.14;
+  rightSign.position.set(1.92, 1.65, -0.68);
+  rightSign.rotation.y = -Math.PI / 2 + 0.24;
   scene.add(rightSign);
 
   // 4. Center Backlit WRECKERSK Crest Emblem
@@ -604,7 +604,7 @@
 
   // Camera Vantages + Curved Eased Flight
   const VANTAGES = {
-    room: { pos: new THREE.Vector3(0, 1.62, 3.65), target: new THREE.Vector3(0, 1.05, -0.35) },
+    room: { pos: new THREE.Vector3(0, 1.56, 3.85), target: new THREE.Vector3(0, 1.12, -0.45) },
     desk: { pos: new THREE.Vector3(0.14, 1.32, 1.12), target: new THREE.Vector3(-0.08, 0.94, -0.46) },
     phone: { pos: new THREE.Vector3(0.56, 1.06, 0.16), target: new THREE.Vector3(0.42, 0.9, -0.45) },
     controller: { pos: new THREE.Vector3(1.06, 1.18, 0.62), target: new THREE.Vector3(0.68, 0.82, -0.18) },
