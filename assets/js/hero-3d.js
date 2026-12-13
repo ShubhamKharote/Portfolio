@@ -42,7 +42,16 @@
   camera.position.set(0, 0, 5.2);
 
   const group = new THREE.Group();
-  group.position.set(1.15, 0.06, 0);
+  function updateHeroPlacement(viewW) {
+    if (viewW < 640) {
+      group.position.set(0.35, 0.04, 0);
+      group.scale.setScalar(0.8);
+    } else {
+      group.position.set(1.15, 0.06, 0);
+      group.scale.setScalar(1);
+    }
+  }
+  updateHeroPlacement(w);
   scene.add(group);
 
   scene.add(new THREE.AmbientLight(0xd1e8e2, 0.7));
@@ -127,6 +136,7 @@
     if (!nw || !nh) return;
     camera.aspect = nw / nh;
     camera.updateProjectionMatrix();
+    updateHeroPlacement(nw);
     renderer.setSize(nw, nh, false);
   });
 

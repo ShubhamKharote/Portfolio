@@ -85,7 +85,17 @@
   scene.background = new THREE.Color(0x041012);
   scene.fog = new THREE.FogExp2(0x041012, 0.062);
 
-  const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 40);
+  function computeResponsiveFov(baseFov, aspect) {
+    const refAspect = 1.45;
+    if (aspect >= refAspect) return baseFov;
+    const baseRad = THREE.MathUtils.degToRad(baseFov);
+    const hFov = 2 * Math.atan(Math.tan(baseRad / 2) * refAspect);
+    const vFov = 2 * Math.atan(Math.tan(hFov / 2) / Math.max(aspect, 0.55));
+    return THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(vFov), baseFov, 78);
+  }
+
+  const initialAspect = width / height;
+  const camera = new THREE.PerspectiveCamera(computeResponsiveFov(46, initialAspect), initialAspect, 0.1, 40);
   camera.position.set(0, 1.56, 3.85);
 
   const controls = new THREE.OrbitControls(camera, canvas);
@@ -644,7 +654,9 @@
     const w = wrap.clientWidth;
     const h = wrap.clientHeight;
     if (!w || !h) return;
-    camera.aspect = w / h;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    camera.fov = computeResponsiveFov(46, aspect);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
