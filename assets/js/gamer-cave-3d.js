@@ -66,14 +66,15 @@
     return;
   }
 
+  const lowPower = document.body.classList.contains('low-power');
   const width = wrap.clientWidth || 920;
   const height = wrap.clientHeight || 580;
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(width, height, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lowPower;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   canvas.addEventListener('webglcontextlost', (e) => {
@@ -599,7 +600,7 @@
   scene.add(headsetGroup);
 
   // 10. Ambient Turquoise Dust Particles
-  const moteCount = 90;
+  const moteCount = lowPower ? 35 : 80;
   const motePositions = new Float32Array(moteCount * 3);
   for (let i = 0; i < moteCount; i++) {
     motePositions[i * 3] = (Math.random() - 0.5) * 4.5;
@@ -659,8 +660,13 @@
     camera.fov = computeResponsiveFov(46, aspect);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    renderer.render(scene, camera);
   }
   window.addEventListener('resize', onResize);
+  window.addEventListener('pageshow', onResize);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) onResize();
+  });
 
   let isVisible = true;
   if ('IntersectionObserver' in window) {

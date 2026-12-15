@@ -25,9 +25,10 @@
     return;
   }
 
+  const lowPower = document.body.classList.contains('low-power');
   const w = host.clientWidth || 800;
   const h = host.clientHeight || 440;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(w, h, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -130,7 +131,7 @@
     targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.35;
   }, { passive: true });
 
-  window.addEventListener('resize', () => {
+  function refreshHeroScene() {
     const nw = host.clientWidth;
     const nh = host.clientHeight;
     if (!nw || !nh) return;
@@ -138,6 +139,13 @@
     camera.updateProjectionMatrix();
     updateHeroPlacement(nw);
     renderer.setSize(nw, nh, false);
+    renderer.render(scene, camera);
+  }
+
+  window.addEventListener('resize', refreshHeroScene);
+  window.addEventListener('pageshow', refreshHeroScene);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshHeroScene();
   });
 
   let isVisible = true;

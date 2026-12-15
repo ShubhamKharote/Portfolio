@@ -1,19 +1,75 @@
 /**
- * Shared Retractable Sidebar & Mobile Topbar Renderer
- * Switches between Professional Portfolio and Gamer Cave (with exclusive Gamer Cave tab).
+ * Shared Retractable Sidebar, Mobile Topbar & Instant Mode Controller
+ * Handles Mode switching, sidebar retraction, low-power detection, and bfcache/tab sync
+ * immediately—without waiting for 3D bundles or DOMContentLoaded.
  */
 (function () {
   'use strict';
 
   const STORAGE_KEY = 'sk_sidebar_collapsed';
   const MODE_KEY = 'sk_interactive_mode';
-  const isCollapsed = localStorage.getItem(STORAGE_KEY) === 'true';
-  const savedMode = localStorage.getItem(MODE_KEY) === 'gamer' ? 'gamer' : 'artist';
 
+  function detectLowPower() {
+    try {
+      const mem = navigator.deviceMemory;
+      const cores = navigator.hardwareConcurrency;
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const saveData = !!(conn && conn.saveData);
+      const slowNet = !!(conn && typeof conn.effectiveType === 'string' && /(2g|slow-2g)/i.test(conn.effectiveType));
+      return Boolean(saveData || slowNet || (mem && mem <= 4) || (cores && cores <= 4) || window.innerWidth <= 760);
+    } catch {
+      return window.innerWidth <= 760;
+    }
+  }
+
+  function getSavedMode() {
+    if (document.body.getAttribute('data-page') === 'gamer') {
+      localStorage.setItem(MODE_KEY, 'gamer');
+      return 'gamer';
+    }
+    return localStorage.getItem(MODE_KEY) === 'gamer' ? 'gamer' : 'artist';
+  }
+
+  function applyMode(mode, allowRedirect) {
+    const normalized = mode === 'gamer' ? 'gamer' : 'artist';
+    localStorage.setItem(MODE_KEY, normalized);
+    document.body.classList.toggle('theme-gamer', normalized === 'gamer');
+
+    const gamerTab = document.getElementById('nav-gamer-cave');
+    if (gamerTab) {
+      gamerTab.style.display = normalized === 'gamer' ? 'flex' : 'none';
+    }
+
+    document.querySelectorAll('[data-bg-mode]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-bg-mode') === normalized);
+    });
+
+    window.dispatchEvent(new CustomEvent('sk:modechange', { detail: normalized }));
+
+    if (allowRedirect && normalized === 'artist' && document.body.getAttribute('data-page') === 'gamer') {
+      window.location.href = 'index.html';
+    }
+  }
+
+  window.setInteractiveMode = function (mode) {
+    applyMode(mode, true);
+  };
+
+  window.getInteractiveMode = function () {
+    return localStorage.getItem(MODE_KEY) === 'gamer' ? 'gamer' : 'artist';
+  };
+
+  // Apply pre-paint classes immediately
+  if (detectLowPower()) {
+    document.body.classList.add('low-power');
+  }
+
+  const isCollapsed = localStorage.getItem(STORAGE_KEY) === 'true';
   if (isCollapsed && window.innerWidth > 991) {
     document.body.classList.add('sidebar-collapsed');
   }
 
+  const savedMode = getSavedMode();
   document.body.classList.toggle('theme-gamer', savedMode === 'gamer');
 
   const currentPage = document.body.getAttribute('data-page') || 'home';
@@ -131,4 +187,88 @@
   if (mount) {
     mount.outerHTML = shellHTML;
   }
+
+  function closeMobileDrawer() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    if (!sidebar || !backdrop || !mobileMenuBtn) return;
+    sidebar.classList.remove('mobile-open');
+    backdrop.classList.remove('active');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenuBtn.innerHTML = '<i class="bi bi-list"></i>';
+  }
+
+  function toggleMobileDrawer() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    if (!sidebar || !backdrop || !mobileMenuBtn) return;
+    const isOpen = sidebar.classList.toggle('mobile-open');
+    backdrop.classList.toggle('active', isOpen);
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuBtn.innerHTML = isOpen ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+  }
+
+  function toggleDesktopSidebar() {
+    const collapsed = document.body.classList.toggle('sidebar-collapsed');
+    localStorage.setItem(STORAGE_KEY, String(collapsed));
+  }
+
+  // Instant delegated click controls (active immediately, independent of deferred 3D bundles)
+  document.addEventListener('click', (e) => {
+    const modeBtn = e.target.closest('[data-bg-mode]');
+    if (modeBtn) {
+      applyMode(modeBtn.getAttribute('data-bg-mode'), true);
+      return;
+    }
+    if (e.target.closest('#sidebar-retract-btn')) {
+      toggleDesktopSidebar();
+      return;
+    }
+    if (e.target.closest('#mobile-menu-btn')) {
+      toggleMobileDrawer();
+      return;
+    }
+    if (e.target.closest('#sidebar-backdrop')) {
+      closeMobileDrawer();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        if (window.innerWidth > 991) {
+          toggleDesktopSidebar();
+        } else {
+          toggleMobileDrawer();
+        }
+      }
+    }
+    if (e.key === 'Escape') {
+      closeMobileDrawer();
+    }
+  });
+
+  // Sync mode/sidebar when returning from another tab or bfcache
+  function syncFromStorage() {
+    const mode = localStorage.getItem(MODE_KEY) === 'gamer' ? 'gamer' : 'artist';
+    applyMode(mode, false);
+    const collapsed = localStorage.getItem(STORAGE_KEY) === 'true';
+    if (window.innerWidth > 991) {
+      document.body.classList.toggle('sidebar-collapsed', collapsed);
+    }
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === MODE_KEY || e.key === STORAGE_KEY) {
+      syncFromStorage();
+    }
+  });
+
+  window.addEventListener('pageshow', () => {
+    syncFromStorage();
+  });
 })();

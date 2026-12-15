@@ -15,88 +15,23 @@
   }
 
   /* ========================================================================
-     1. Retractable Sidebar & Mobile Drawer
+     1. Modal Escape Handling (Sidebar & Mode handled immediately by sidebar.js)
      ======================================================================== */
   function initSidebarControls() {
-    const retractBtn = document.getElementById('sidebar-retract-btn');
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const sidebar = document.getElementById('sidebar');
-    const backdrop = document.getElementById('sidebar-backdrop');
-
-    function toggleDesktopSidebar() {
-      const collapsed = document.body.classList.toggle('sidebar-collapsed');
-      localStorage.setItem(STORAGE_KEY, String(collapsed));
-    }
-
-    function openMobileDrawer() {
-      if (!sidebar || !backdrop || !mobileMenuBtn) return;
-      sidebar.classList.add('mobile-open');
-      backdrop.classList.add('active');
-      mobileMenuBtn.setAttribute('aria-expanded', 'true');
-      mobileMenuBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
-    }
-
-    function closeMobileDrawer() {
-      if (!sidebar || !backdrop || !mobileMenuBtn) return;
-      sidebar.classList.remove('mobile-open');
-      backdrop.classList.remove('active');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      mobileMenuBtn.innerHTML = '<i class="bi bi-list"></i>';
-    }
-
-    if (retractBtn) {
-      retractBtn.addEventListener('click', toggleDesktopSidebar);
-    }
-
-    if (mobileMenuBtn) {
-      mobileMenuBtn.addEventListener('click', () => {
-        if (sidebar.classList.contains('mobile-open')) {
-          closeMobileDrawer();
-        } else {
-          openMobileDrawer();
-        }
-      });
-    }
-
-    if (backdrop) {
-      backdrop.addEventListener('click', closeMobileDrawer);
-    }
-
     document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
-        const tag = (document.activeElement && document.activeElement.tagName) || '';
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          e.preventDefault();
-          if (window.innerWidth > 991) {
-            toggleDesktopSidebar();
-          } else {
-            sidebar.classList.contains('mobile-open') ? closeMobileDrawer() : openMobileDrawer();
-          }
-        }
-      }
       if (e.key === 'Escape') {
-        closeMobileDrawer();
         closeProjectModal();
       }
     });
   }
 
   /* ========================================================================
-     2. Interactive Background Mode Switcher (Sketch Artist <-> Gamer HUD)
+     2. Sync Mode Buttons on Late-Rendered Controls
      ======================================================================== */
   function initCanvasModeControls() {
-    const buttons = document.querySelectorAll('[data-bg-mode]');
-    if (!buttons.length) return;
-
     const activeMode = (window.getInteractiveMode && window.getInteractiveMode()) || 'artist';
-    buttons.forEach((btn) => {
+    document.querySelectorAll('[data-bg-mode]').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-bg-mode') === activeMode);
-      btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-bg-mode');
-        if (window.setInteractiveMode) {
-          window.setInteractiveMode(mode);
-        }
-      });
     });
   }
 

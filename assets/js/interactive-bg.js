@@ -13,12 +13,14 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MODE_KEY = 'sk_interactive_mode';
 
-  let currentMode = localStorage.getItem(MODE_KEY) || 'artist';
+  const isLowPower = () => document.body.classList.contains('low-power');
+
+  let currentMode = (window.getInteractiveMode && window.getInteractiveMode()) || localStorage.getItem(MODE_KEY) || 'artist';
   if (currentMode !== 'artist' && currentMode !== 'gamer') currentMode = 'artist';
 
   let width = window.innerWidth;
   let height = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = isLowPower() ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
   const mouse = {
     x: width * 0.5,
@@ -44,7 +46,7 @@
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = isLowPower() ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -56,7 +58,9 @@
   }
 
   function initShards() {
-    const count = Math.max(24, Math.min(52, Math.floor((width * height) / 26000)));
+    const maxCount = isLowPower() ? 22 : 44;
+    const minCount = isLowPower() ? 14 : 22;
+    const count = Math.max(minCount, Math.min(maxCount, Math.floor((width * height) / 28000)));
     const colors = [
       'rgba(64, 224, 208, 0.58)',
       'rgba(0, 166, 147, 0.55)',
@@ -462,41 +466,34 @@
     rafId = window.requestAnimationFrame(render);
   }
 
-  // Public Mode Switcher API
-  window.setInteractiveMode = function (mode) {
-    if (mode !== 'artist' && mode !== 'gamer') return;
-    currentMode = mode;
-    localStorage.setItem(MODE_KEY, mode);
-    document.body.classList.toggle('theme-gamer', mode === 'gamer');
-
-    const gamerTab = document.getElementById('nav-gamer-cave');
-    if (gamerTab) {
-      gamerTab.style.display = mode === 'gamer' ? 'flex' : 'none';
+  // Subscribe to Mode changes from sidebar.js
+  window.addEventListener('sk:modechange', (e) => {
+    const next = e.detail === 'gamer' ? 'gamer' : 'artist';
+    if (next !== currentMode) {
+      currentMode = next;
     }
+  });
 
-    document.querySelectorAll('[data-bg-mode]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-bg-mode') === mode);
-    });
-
-    window.dispatchEvent(new CustomEvent('sk:modechange', { detail: mode }));
-
-    if (mode === 'artist' && document.body.getAttribute('data-page') === 'gamer') {
-      window.location.href = 'index.html';
+  function wakeCanvas() {
+    currentMode = (window.getInteractiveMode && window.getInteractiveMode()) || 'artist';
+    if (!document.hidden) {
+      resize();
+      if (!rafId) {
+        rafId = requestAnimationFrame(render);
+      }
     }
-  };
-
-  window.getInteractiveMode = function () {
-    return currentMode;
-  };
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
-    } else if (!document.hidden && !rafId) {
-      rafId = requestAnimationFrame(render);
+    } else if (!document.hidden) {
+      wakeCanvas();
     }
   });
+
+  window.addEventListener('pageshow', wakeCanvas);
 
   resize();
   rafId = requestAnimationFrame(render);

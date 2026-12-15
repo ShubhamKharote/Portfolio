@@ -9,6 +9,7 @@ Thumbs.db
 .vscode/
 node_modules/
 
-# Local AI agent skills tooling
+# Local AI agent skills tooling & Salesforce CLI cache
 .agents/
+.sf/
 skills-lock.json

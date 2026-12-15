@@ -722,16 +722,15 @@ body.sidebar-collapsed .main-content {
   margin: 0 auto;
   padding: 2.6rem 2.25rem 4rem;
   flex: 1;
-  animation: pageFadeIn 0.55s var(--transition-smooth) both;
+  opacity: 1;
+  animation: pageSlideIn 0.35s var(--transition-smooth) both;
 }
 
-@keyframes pageFadeIn {
+@keyframes pageSlideIn {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -784,14 +783,30 @@ body.sidebar-collapsed .main-content {
 .glass-card {
   position: relative;
   background: var(--bg-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.65rem;
   box-shadow: var(--shadow-glass);
   transition: transform 0.3s var(--transition-smooth), border-color 0.3s ease, background 0.3s ease;
   overflow: hidden;
+}
+
+body.low-power .glass-card,
+body.low-power .sidebar,
+body.low-power .mobile-topbar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-surface-strong);
+}
+
+@media (max-width: 991px) {
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-surface-strong);
+  }
 }
 
 .glass-card::before {
